@@ -8,8 +8,10 @@
 // Açılışta bir hata olursa yükleme ekranında göster (eski iOS'ta takılmayı teşhis etmek için)
 (function(){var hatalar=[];function yaz(m){hatalar.push(String(m).slice(0,300));var y=document.getElementById('yukleniyor');
   if(y&&y.style.display!=='none'){y.style.flexDirection='column';y.style.fontSize='14px';y.style.padding='20px';y.style.textAlign='center';
-  y.innerHTML='Dükkân açılamadı — bu yazının ekran görüntüsünü gönder:<br><br>'+hatalar.map(function(h){return h.replace(/</g,'&lt;')}).join('<br>')+'<br><br>'+navigator.userAgent}}
+  y.innerHTML='Dükkân açılamadı — bu yazının ekran görüntüsünü gönder:<br><br>'+hatalar.map(function(h){return h.replace(/</g,'&lt;')}).join('<br>')+'<br><br>meta:'+!!window.KEBAP_META+' dil:'+!!window.KEBAP_EN+' ana:'+(window.__ana||'-')+'<br>'+navigator.userAgent}}
   window.addEventListener('error',function(e){if(e.target&&e.target!==window)return;yaz((e.message||'hata')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||''))},true);
+  window.__hata=function(e){var y=document.getElementById('yukleniyor');if(y)y.style.display='flex';
+    yaz((e&&e.name||'')+': '+(e&&e.message||e)+' | '+String(e&&e.stack||'').split('\n').slice(0,4).map(function(s){return s.split('/').pop()}).join(' ← '))};
   window.addEventListener('unhandledrejection',function(e){yaz('promise: '+(e.reason&&e.reason.message||e.reason))});
   window.addEventListener('load',function(){setTimeout(function(){var y=document.getElementById('yukleniyor'),z=document.getElementById('yuzde');
     if(y&&y.style.display!=='none'&&!hatalar.length)yaz('15 sn geçti, yükleme %'+(z?z.textContent:'?')+' kaldı')},15000)})})();
@@ -63,7 +65,8 @@ details.yemek div{margin-top:4px;font-size:13px}
 <script src="gorseller/meta.js"></script>
 <script src="dil_en.js"></script>
 <script>
-{
+{try{
+window.__ana='basladi';
 const META=window.KEBAP_META;
 const VW=1280, VH=720;
 const S=META.slot;
@@ -1637,11 +1640,12 @@ window.oyunDuraklat=oyunDuraklat;
 document.addEventListener('visibilitychange',()=>{if(document.hidden)oyunDuraklat()});
 function molaBtn(){return{x:1040,y:VH-54+21-80,r:21}}
 let son=0;
-function dongu(t){const dt=Math.min(.05,(t-son)/1000||0);son=t;guncelle(dt);cizim();requestAnimationFrame(dongu)}
+let donguHata=false;
+function dongu(t){try{const dt=Math.min(.05,(t-son)/1000||0);son=t;guncelle(dt);cizim()}catch(e){if(!donguHata){donguHata=true;window.__hata&&__hata(e)}}requestAnimationFrame(dongu)}
 
 boyutla();izgara=new Array(4).fill(null);ALAN=alanlar();dilAyarla(K.dil);
-yukle(()=>{document.getElementById('yukleniyor').style.display='none';anaMenu();requestAnimationFrame(dongu)});
-}
+yukle(()=>{try{anaMenu();document.getElementById('yukleniyor').style.display='none'}catch(e){window.__hata&&__hata(e)}requestAnimationFrame(dongu)});
+}catch(e){window.__hata&&__hata(e)}}
 </script>
 </body>
 </html>
