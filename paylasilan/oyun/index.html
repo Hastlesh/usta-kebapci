@@ -65,7 +65,9 @@ details.yemek div{margin-top:4px;font-size:13px}
 <script src="gorseller/meta.js"></script>
 <script src="dil_en.js"></script>
 <script>
-{try{
+// iOS 16 Safari (JSC): {blok} içindeki fonksiyonlar bloktaki const'ları göremiyor ("Can't find variable: M1").
+// Bu yüzden kod blok yerine fonksiyon içinde çalışır.
+try{(function(){
 window.__ana='basladi';
 const META=window.KEBAP_META;
 const VW=1280, VH=720;
@@ -1645,7 +1647,7 @@ function dongu(t){try{const dt=Math.min(.05,(t-son)/1000||0);son=t;guncelle(dt);
 
 boyutla();izgara=new Array(4).fill(null);ALAN=alanlar();dilAyarla(K.dil);
 yukle(()=>{try{anaMenu();document.getElementById('yukleniyor').style.display='none'}catch(e){window.__hata&&__hata(e)}requestAnimationFrame(dongu)});
-}catch(e){window.__hata&&__hata(e)}}
+})()}catch(e){window.__hata&&__hata(e)}
 </script>
 </body>
 </html>
