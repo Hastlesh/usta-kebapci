@@ -3,6 +3,7 @@
 window.KEBAP_EN_RX = [
   [/(\d+)\. gün kapandı/g, 'Day $1 closed'],
   [/(\d+)\. gün üst üste geldin/g, 'Day $1 in a row'],
+  [/◀ (\d+)\. günü tekrar oyna/g, '◀ Replay day $1'],
   [/◀ (\d+)\. gün/g, '◀ Day $1'],
   [/(\d+)\. gün/g, 'Day $1'],
   [/(\d+) adet/g, '$1 pcs'],
