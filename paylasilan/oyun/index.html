@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Usta kebapçı</title>
+<script>
+// Açılışta bir hata olursa yükleme ekranında göster (eski iOS'ta takılmayı teşhis etmek için)
+(function(){var hatalar=[];function yaz(m){hatalar.push(String(m).slice(0,300));var y=document.getElementById('yukleniyor');
+  if(y&&y.style.display!=='none'){y.style.flexDirection='column';y.style.fontSize='14px';y.style.padding='20px';y.style.textAlign='center';
+  y.innerHTML='Dükkân açılamadı — bu yazının ekran görüntüsünü gönder:<br><br>'+hatalar.map(function(h){return h.replace(/</g,'&lt;')}).join('<br>')+'<br><br>'+navigator.userAgent}}
+  window.addEventListener('error',function(e){if(e.target&&e.target!==window)return;yaz((e.message||'hata')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||'')+':'+(e.colno||''))},true);
+  window.addEventListener('unhandledrejection',function(e){yaz('promise: '+(e.reason&&e.reason.message||e.reason))});
+  window.addEventListener('load',function(){setTimeout(function(){var y=document.getElementById('yukleniyor'),z=document.getElementById('yuzde');
+    if(y&&y.style.display!=='none'&&!hatalar.length)yaz('15 sn geçti, yükleme %'+(z?z.textContent:'?')+' kaldı')},15000)})})();
+</script>
 <meta name="claude:search" content="Usta kebapçı, gerçekçi görünümlü bir kebapçı tezgâhında geçen zaman yönetimi yemek oyunu denemesi. Oyuncu sipariş fişlerine göre Adana ve tavuk şişi közde pişirir, yakmadan alır, lavaşa ya da tabağa koyup soğan, domates, biber ekler, dürüm yapar, ayranla birlikte fişe teslim eder. Blender Cycles ile çizilmiş mangal, köz, tezgâh ve yiyecekler içerir. Restoran ve yemek pişirme oyunu türünde.">
 <link href="fonts/fonts.css" rel="stylesheet">
 <style>
