@@ -1,4 +1,4 @@
-﻿# iPhone uygulaması — Xcode projesi bu dosyadan üretilir (bulut Mac'te: xcodegen generate)
+# iPhone uygulaması — Xcode projesi bu dosyadan üretilir (bulut Mac'te: xcodegen generate)
 # Kotlin kodu composeApp içindeki KebapKotlin.framework olarak bağlanır; oyun dosyaları ../paylasilan/oyun klasöründen pakete kopyalanır.
 name: UstaKebapci
 options:
@@ -18,7 +18,7 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: Usta Kebapçı
-        CFBundleShortVersionString: "1.0"
+        CFBundleShortVersionString: "1.1"
         CFBundleVersion: "1"
         LSApplicationCategoryType: public.app-category.simulation-games
         UILaunchScreen: {}
