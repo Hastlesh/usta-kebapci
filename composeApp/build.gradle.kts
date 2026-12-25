@@ -30,8 +30,8 @@ android {
         applicationId = "com.celikgames.ustakebapci"
         minSdk = 24
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "2.0"
     }
     // Oyun dosyaları: paylasilan/oyun → APK içinde assets/oyun
     sourceSets["main"].assets.srcDirs(rootProject.file("paylasilan"))

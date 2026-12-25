@@ -18,7 +18,7 @@ targets:
       path: Sources/Info.plist
       properties:
         CFBundleDisplayName: Usta Kebapçı
-        CFBundleShortVersionString: "1.1"
+        CFBundleShortVersionString: "2.0"
         CFBundleVersion: "1"
         LSApplicationCategoryType: public.app-category.simulation-games
         UILaunchScreen: {}
