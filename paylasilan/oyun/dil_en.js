@@ -586,3 +586,30 @@ window.KEBAP_EN.push(
  ["Yetenekler:", "Skills:"],
  ["Günlerden kazandığın yıldızları Geliştir sekmesinde yeteneğe harca.", "Spend the stars you earn on skills in the Upgrades tab."]
 );
+// --- 2.0 rahat hazırlama
+window.KEBAP_EN_RX.unshift([/🍢 Bir de (.+?) koy$/g,'🍢 Now add $1']);
+window.KEBAP_EN.push(
+ ["🤝 Bunlar kendiliğinden ekleniyor, sen şişlere bak", "🤝 These are added automatically, you watch the skewers"],
+ ["İki tahta da dolu, hazır olanı müşteriye ver", "Both boards are full, serve the finished one"],
+ ["Bunu isteyen müşteri yok", "No customer wants this"],
+ ["🍢 Önce şişi pişir: ", "🍢 Grill the skewer first: "],
+ ["İçeceğine dokun: ", "Tap the drink: "],
+ ["Fırından gelecek, bekle", "It’s coming from the oven, wait"],
+ ["Sipariş bekliyor", "Waiting for an order"],
+ ["Hazırlanıyor…", "Preparing…"],
+ ["Şu an ", "Nobody wants "],
+ [" isteyen yok", " right now"],
+ ["🤝 Rahat", "🤝 Relaxed"],
+ ["Dürüm ve porsiyon kendi hazırlanır", "Wraps and plates make themselves"],
+ ["💪 Usta işi", "💪 Master mode"],
+ ["Hepsini sen yaparsın, bahşiş +%25", "You do it all, tips +25%"],
+ ["🌯 Hazırlama", "🌯 Preparation"],
+ ["🍽️ verdi", "🍽️ served"],
+ ["Dürüm kendiliğinden hazırlanıyor…", "The wrap is making itself…"],
+ ["Şişi al, gerisi kendiliğinden", "Take the skewer, the rest is automatic"],
+ ["Ayrana dokun, müşteriye gitsin", "Tap the ayran to serve it"],
+ ["Rahat:", "Relaxed:"],
+ ["Usta işi:", "Master mode:"],
+ ["Pişen şişi al, lavaşı, malzemesi ve dürmesi kendiliğinden olur. Hazır olunca tahtaya ya da müşteriye dokun. İçeceğe dokununca isteyene gider.", "Take the cooked skewer; bread, toppings and rolling happen by themselves. When it’s ready, tap the board or the customer. Tap a drink and it goes to whoever ordered it."]
+);
+window.KEBAP_EN.push(["↔ Şiş közün kenarına çekildi, artık yanmaz", "↔ Skewer moved to the edge, it won’t burn now"],["Halka yeşile dönünce dokunup al. Kırmızıya dönerse yanar! Tahtada yer yoksa dokununca közün kenarına çekilir, en çok 2 şiş orada bekler.", "Take it off when the ring turns green. Red means burnt! If the boards are full, a tap moves it to the edge; up to 2 skewers can wait there."],["Şiş tepsisine dokun, şiş mangala geçer. Halka yeşile dönünce dokunup al. Kırmızıya dönerse yanar! Tahtada yer yoksa dokununca közün kenarına çekilir, en çok 2 şiş orada bekler.", "Tap a skewer tray to put one on the grill. Take it off when the ring turns green. Red means burnt! If the boards are full, a tap moves it to the edge; up to 2 skewers can wait there."]);
